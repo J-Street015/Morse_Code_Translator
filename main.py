@@ -20,23 +20,29 @@ CODE = {'A': '.-', 'B': '-...', 'C': '-.-.',
         '9': '----.'
         }
 
-# Reverse morse code alphabet to be able to translate from morse to alphbet.
+# Reverse morse code alphabet to be able to translate from morse to alphabet.
 CODE_REV = {value: key for (key, value) in CODE.items()}
-TEXT = []
+TEXT = [] # the output from the morse signs translated to readable text.
 
 translate = True
-direction = input("What would you like to translate? Enter 'MA' for Morse to Alphabet or 'AM' for Alphabet to Morse! : ").upper()
+direction = input("What would you like to translate? Enter 'MA' for Morse to Alphabet or 'AM' for Alphabet to Morse! : ").upper().strip()
+options = ['MA', 'AM']
+print(direction)
 while translate:
+
+    if direction not in options: # if starting direction is wrong, this gives possibility to continue without restart.
+        direction = input("The option you entered for translation does not exits. Try Again by entering 'AM' or 'MA': ").upper().strip()
+
     if direction == 'AM':
         text = input("Write the Text you want to translate to morse code: ")
-
         if text == 'exit':  #adds possibility to end translation
             translate = False
         else:
             text_to_morse = text.replace(" ", "").upper()
-            print(text_to_morse)
+            # print(text_to_morse)
 
             morse_code = []
+            output = ""
             for i in text_to_morse:
                 if i not in CODE:
                     print(f"'{i}' is not a letter or number try again")
@@ -44,7 +50,7 @@ while translate:
                 else:
                     morse_code.append(CODE[i])
                     output = '|'.join(morse_code)
-                    print(output)
+            print(output)
 
             if text == "exit": #adds possibility to end translation
                 should_translate = False
